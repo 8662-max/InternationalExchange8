@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SDG3 Global Exchange Landing Page</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 font-sans">
+
+  <!-- Dynamic Header Badge -->
+  <div class="bg-emerald-600 text-white px-4 py-2 text-center text-xs sm:text-sm font-semibold tracking-wide flex items-center justify-center gap-2">
+    <span class="animate-pulse">🌍</span>
+    <span>Looking for International School Partners! Match for this week!</span>
+    <span class="hidden md:inline bg-emerald-700 px-2.5 py-0.5 rounded-full text-[10px] uppercase font-bold">Active SDG 3 Target</span>
+  </div>
+
+  <!-- Main Grid Container -->
+  <main class="max-w-6xl mx-auto px-4 py-8 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <!-- Left Interactive Panel (8 Cols) -->
+    <div class="lg:col-span-8 space-y-8">
+      
+      <!-- Welcome Card -->
+      <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white rounded-3xl p-6 md:p-8 shadow-xl border border-emerald-500/20">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl -mr-16 -mt-16"></div>
+        <div class="relative">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-4">
+            🌏 Global Classroom Exchange
+          </span>
+          <h1 class="text-2xl md:text-4xl font-black tracking-tight leading-tight">
+            Korea–Global School <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300">
+              Exchange Project
+            </span>
+          </h1>
+          
+          <div class="mt-4 flex flex-wrap items-center gap-3 text-slate-300 text-xs sm:text-sm">
+            <span>🎯 Theme: <strong class="text-emerald-400">SDG 3 (Good Health & Well-being)</strong></span>
+            <span class="hidden sm:inline text-slate-600">•</span>
+            <span>👩‍🏫 Partners: <strong className="text-teal-400">Korean Middle School Students</strong></span>
+          </div>
+
+          <p class="mt-4 text-slate-300 text-sm md:text-base leading-relaxed max-w-2xl">
+            Welcome global educators! We seek partner classrooms for real global English communication. Let's delve together into habits that shape adolescent health worldwide.
+          </p>
+        </div>
+      </section>
+
+      <!-- Time Converter Feature -->
+      <section class="bg-white rounded-2xl p-6 shadow-sm border border-slate-150">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-lg font-bold flex items-center gap-2 text-slate-900">
+              <span>📅</span> Interactive Timezone Converter
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Choose your local timezone to convert our session slots instantly.</p>
+          </div>
+          
+          <!-- Select Zone Dropdown -->
+          <div class="relative">
+            <select
+              id="timezone-select"
+              class="appearance-none bg-slate-50 border border-slate-200 hover:border-emerald-400 rounded-xl px-4 py-2.5 pr-10 text-sm font-semibold text-slate-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all w-full sm:w-auto"
+            >
+              <!-- Populated by JS -->
+            </select>
+            <div class="absolute inset-y-0 right-3 flex items-center pointer-events-none text-slate-400">
+              ▼
+            </div>
+          </div>
+        </div>
+
+        <!-- Localized Slot Displays -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <!-- Friday Card -->
+          <div class="relative bg-gradient-to-r from-emerald-50/60 to-teal-50/20 border-2 border-emerald-500/10 hover:border-emerald-500/30 rounded-xl p-5 transition-all">
+            <div class="absolute top-0 right-0 bg-emerald-500 text-white px-3 py-1 text-[10px] uppercase font-bold rounded-bl-lg">
+              Friday Session
+            </div>
+            <div class="text-[10px] text-emerald-600 font-extrabold uppercase tracking-widest mb-1">Express Session</div>
+            
+            <div class="space-y-1.5">
+              <div class="flex items-baseline gap-1">
+                <span id="fri-local-time" class="text-xl sm:text-2xl font-black text-slate-900">1:20 PM ~ 2:05 PM</span>
+              </div>
+              <p class="text-xs text-slate-500 flex items-center gap-1.5 pt-1.5 border-t border-dashed border-slate-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                <span>Original KST Time: <strong>Friday 1:20 PM – 2:05 PM</strong></span>
+              </p>
+              <span class="inline-block bg-emerald-50 text-emerald-800 text-[10px] px-2.5 py-1 rounded font-semibold mt-1">
+                ⏱️ Class Length: 45 Minutes (Full Session)
+              </span>
+            </div>
+          </div>
+
+          <!-- Saturday Card -->
+          <div class="relative bg-gradient-to-r from-teal-50/60 to-cyan-50/20 border-2 border-teal-500/10 hover:border-teal-500/30 rounded-xl p-5 transition-all">
+            <div class="absolute top-0 right-0 bg-teal-600 text-white px-3 py-1 text-[10px] uppercase font-bold rounded-bl-lg">
+              Saturday Session
+            </div>
+            <div class="text-[10px] text-teal-600 font-extrabold uppercase tracking-widest mb-1">Flexible 1-Hour Slot</div>
+            
+            <div class="space-y-1.5">
+              <div class="flex items-baseline gap-1">
+                <span id="sat-local-time" class="text-xl sm:text-2xl font-black text-slate-900">9:00 AM ~ 12:30 PM</span>
+              </div>
+              <p class="text-xs text-slate-500 flex items-center gap-1.5 pt-1.5 border-t border-dashed border-slate-200">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                <span>Window KST Time: <strong>Sat 9:00 AM – 12:30 PM</strong></span>
+              </p>
+              <span class="inline-block bg-teal-100 text-teal-900 text-[10px] px-2.5 py-1 rounded font-extrabold mt-1">
+                ⏱️ Class Length: Choose any 1 hour within this window!
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Activity Process Section -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">🛠️ Six Exchange Activities Planned</h2>
+            <p class="text-xs text-slate-500">Click a step below to see how our session flows interactively.</p>
+          </div>
+          <span class="bg-slate-200 text-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-full">
+            6 Steps Flow
+          </span>
+        </div>
+
+        <!-- Quick Step Buttons -->
+        <div id="activity-tabs" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Activity details Box -->
+        <div id="activity-detail-box" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col md:flex-row gap-5 items-start">
+          <!-- Populated by JS on Active Tab Change -->
+        </div>
+      </section>
+
+      <!-- Resources & Platforms Area -->
+      <section class="bg-slate-100 rounded-2xl p-6 border border-slate-200/80">
+        <h2 class="text-base font-bold text-slate-900 mb-1">🎁 Ready Digital Environments</h2>
+        <p class="text-xs text-slate-500 mb-4">No start-up friction: our workspaces are fully set up for you and your students.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <!-- Padlet Sandbox Showcase -->
+          <div class="bg-white rounded-xl p-4 border border-slate-250 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-pink-100 text-pink-700 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">Padlet Workspace</span>
+                <span class="text-[11px] text-slate-400">Collaboration Space</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm mb-1">🌍 World Health Project Board</h4>
+              <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">
+                Students will plot high-caffeine and popular teenage energy drinks in both countries, creating dynamic visual maps.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-1">
+              <a
+                href="https://padlet.com/deogweon/world-health-project-korea-vietnam-c1j3ayb9w83rdvle"
+                target="_blank"
+                rel="noreferrer"
+                class="text-xs font-bold text-pink-600 hover:text-pink-700 hover:underline inline-flex items-center gap-0.5"
+              >
+                Open Board 🔗
+              </a>
+              <button
+                onclick="handleResourceCopy('https://padlet.com/deogweon/world-health-project-korea-vietnam-c1j3ayb9w83rdvle')"
+                class="bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-600 px-2.5 py-1 rounded transition-colors"
+              >
+                Copy Link
+              </button>
+            </div>
+          </div>
+
+          <!-- Google Form Showcase -->
+          <div class="bg-white rounded-xl p-4 border border-slate-250 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-purple-100 text-purple-700 text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase">Google Form</span>
+                <span class="text-[11px] text-slate-400">Live Analytics</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm mb-1">📝 Teenage Lifestyle & Health Survey</h4>
+              <p class="text-xs text-slate-500 leading-relaxed line-clamp-2">
+                An interactive survey analyzing sleep times, energy levels, sugar frequency, and general well-being.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-1">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfcVMINxs-omVdsMmUiyFuf7BYlwCHeAxnveqJw6pYFaewYOw/viewform?usp=header"
+                target="_blank"
+                rel="noreferrer"
+                class="text-xs font-bold text-purple-600 hover:text-purple-700 hover:underline inline-flex items-center gap-0.5"
+              >
+                Open Form 🔗
+              </a>
+              <button
+                onclick="handleResourceCopy('https://docs.google.com/forms/d/e/1FAIpQLSfcVMINxs-omVdsMmUiyFuf7BYlwCHeAxnveqJw6pYFaewYOw/viewform?usp=header')"
+                class="bg-slate-100 hover:bg-slate-200 text-[10px] text-slate-600 px-2.5 py-1 rounded transition-colors"
+              >
+                Copy Link
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Right Match Inquiry & Tool Column (4 Cols) -->
+    <div class="lg:col-span-4 space-y-6">
+      
+      <!-- Pitch Generator Form (Optimized for Facebook Messages) -->
+      <section class="bg-white rounded-3xl p-6 shadow-md border border-emerald-500/10 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+        
+        <h3 class="text-base font-extrabold text-slate-950 flex items-center gap-2">
+          <span>💬</span> Facebook PM Matcher
+        </h3>
+        <p class="text-xs text-slate-500 mt-1">
+          Interested in collaborating? Enter your school details below to generate a message you can easily send us via Facebook!
+        </p>
+
+        <form id="matcher-form" class="mt-4 space-y-3.5" onsubmit="event.preventDefault();">
+          <div>
+            <label class="block text-[10px] font-black text-slate-600 uppercase tracking-wider mb-1">Teacher Name</label>
+            <input
+              type="text"
+              id="input-teacher-name"
+              placeholder="e.g. Teacher Sarah"
+              class="w-full bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-800 transition-all"
+            />
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-black text-slate-600 uppercase tracking-wider mb-1">School Name</label>
+            <input
+              type="text"
+              id="input-school-name"
+              placeholder="e.g. Hope Academy"
+              class="w-full bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-800 transition-all"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-black text-slate-600 uppercase tracking-wider mb-1">Country</label>
+              <input
+                type="text"
+                id="input-country"
+                placeholder="e.g. Vietnam"
+                class="w-full bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-800 transition-all"
+              />
+            </div>
+            <div>
+              <label class="block text-[10px] font-black text-slate-600 uppercase tracking-wider mb-1">Contact Email</label>
+              <input
+                type="email"
+                id="input-email"
+                placeholder="e.g. sarah@hope.edu"
+                class="w-full bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-800 transition-all"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-black text-slate-600 uppercase tracking-wider mb-1">Preferred Time Slot</label>
+            <div class="grid grid-cols-2 gap-2 mt-1">
+              <button
+                type="button"
+                id="btn-slot-friday"
+                onclick="setSlot('Friday Session')"
+                class="p-2 rounded-xl border text-xs font-semibold transition-all text-center bg-emerald-500 border-emerald-600 text-white shadow-sm"
+              >
+                Friday Slot
+              </button>
+              <button
+                type="button"
+                id="btn-slot-saturday"
+                onclick="setSlot('Saturday Session')"
+                class="p-2 rounded-xl border text-xs font-semibold transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300"
+              >
+                Saturday Slot
+              </button>
+            </div>
+          </div>
+
+          <!-- Saturday specific preferred 1 hour slot helper (hidden by default) -->
+          <div id="sat-time-container" class="hidden animate-fade-in space-y-1">
+            <label class="block text-[10px] font-black text-emerald-700 uppercase tracking-wider">
+              Preferred 1-Hour Slot
+            </label>
+            <p id="sat-window-label" class="text-[9px] text-slate-500 leading-tight">
+              Window: 9:00 AM ~ 12:30 PM (Local Time)
+            </p>
+            <input
+              type="text"
+              id="input-sat-time"
+              placeholder="e.g. 10:00 AM - 11:00 AM"
+              class="w-full bg-emerald-50/50 border border-emerald-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-800 transition-all"
+            />
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-black text-slate-600 uppercase tracking-wider mb-1">Additional Message</label>
+            <textarea
+              rows="2"
+              id="input-message"
+              placeholder="e.g. Our students are 14 years old and very active!"
+              class="w-full bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 rounded-xl px-3 py-2 text-xs text-slate-800 transition-all resize-none"
+            ></textarea>
+          </div>
+
+          <button
+            type="button"
+            onclick="generateProposal()"
+            class="w-full bg-slate-900 hover:bg-slate-800 text-white rounded-xl py-3 text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow"
+          >
+            💬 Generate Facebook Message
+          </button>
+        </form>
+
+        <!-- Render Match Proposal Preview -->
+        <div id="proposal-preview-area" class="hidden mt-4 pt-4 border-t border-slate-100 space-y-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-[11px] font-mono text-slate-700 whitespace-pre-wrap leading-relaxed relative">
+            <div class="absolute top-2 right-2 bg-slate-200 text-slate-600 px-1.5 py-0.5 rounded text-[8px] font-bold uppercase tracking-wider">Preview</div>
+            <p id="proposal-text-rendered" class="whitespace-pre-wrap"></p>
+          </div>
+
+          <div class="space-y-2">
+            <button
+              id="btn-copy-proposal"
+              onclick="copyProposal()"
+              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-md"
+            >
+              📋 Copy Message for Messenger
+            </button>
+            <p class="text-[10px] text-slate-500 text-center font-semibold animate-pulse">
+              ⚡ Copy the text above and send it to us on Facebook!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SDG Overview Info Card -->
+      <section class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 space-y-3">
+        <h4 class="font-bold text-[10px] text-slate-400 uppercase tracking-widest">⚡ Quick Statistics</h4>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center">
+            <span class="text-base block">👥</span>
+            <span class="text-xs font-bold text-slate-900">Middle School</span>
+            <span class="text-[9px] text-slate-400 block">Grade level</span>
+          </div>
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center">
+            <span class="text-base block">🗣️</span>
+            <span class="text-xs font-bold text-slate-900">English</span>
+            <span class="text-[9px] text-slate-400 block">Language Focus</span>
+          </div>
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-center">
+            <span class="text-base block">💻</span>
+            <span class="text-xs font-bold text-slate-900">Zoom / Meet</span>
+            <span class="text-[9px] text-slate-400 block">Virtual Tool</span>
+          </div>
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-150 text-center">
+            <span class="text-base block">⏱️</span>
+            <span class="text-xs font-bold text-slate-900">Flexible 1h</span>
+            <span class="text-[9px] text-slate-400 block">Saturday Slot</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Global Toast Alert Box -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none hidden">
+    <div class="bg-emerald-600 text-white text-xs px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 font-medium animate-fade-in">
+      <span id="toast-icon">✅</span>
+      <span id="toast-message">Copied successfully!</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-500 py-10 px-4 mt-12 border-t border-slate-900 text-center sm:text-left">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">🌏</span>
+        <div>
+          <p class="text-slate-300 font-bold">Korea–Global Classroom Exchange Network</p>
+          <p class="text-[10px] text-slate-600">Educating global citizens through SDG 3 collaborative actions.</p>
+        </div>
+      </div>
+      <p class="text-slate-600 text-[10px]">
+        © 2026 Deogweon World Health Project. Designed for interactive classroom matching.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Timezone Data
+    const TIMEZONES = [
+      { name: 'Vietnam / Thailand / Cambodia (ICT - UTC+7)', offsetKST: -2, flag: '🇻🇳' },
+      { name: 'Taiwan / Singapore / Philippines / Malaysia (SGT/PST - UTC+8)', offsetKST: -1, flag: '🇹🇼' },
+      { name: 'Japan / South Korea (KST - UTC+9)', offsetKST: 0, flag: '🇰🇷' },
+      { name: 'India / Sri Lanka (IST - UTC+5.5)', offsetKST: -3.5, flag: '🇮🇳' },
+      { name: 'United Kingdom (GMT/BST - UTC+1)', offsetKST: -8, flag: '🇬🇧' },
+      { name: 'Central Europe (CET/CEST - UTC+2)', offsetKST: -7, flag: '🇪🇺' },
+      { name: 'US Eastern Time (EST/EDT - UTC-4)', offsetKST: -13, flag: '🇺🇸' },
+      { name: 'US Pacific Time (PST/PDT - UTC-7)', offsetKST: -16, flag: '🇺🇸' },
+    ];
+
+    // Activity Data
+    const ACTIVITIES = [
+      {
+        title: "School & Local Introduction",
+        desc: "Ice-breaking session where students introduce their school layout, daily routine, and unique spots in their hometown.",
+        icon: "🏫",
+        color: "from-teal-400 to-cyan-500",
+        tips: "Students can prepare a 2-minute dynamic video or slide deck of their daily lives."
+      },
+      {
+        title: "Health Habits & Survey Sharing",
+        desc: "Students present daily teenage health habits and check live survey insights from our Google Form.",
+        icon: "📊",
+        color: "from-emerald-400 to-teal-500",
+        tips: "Great for looking at graphs on sleep patterns, study stress, and nutrition."
+      },
+      {
+        title: "Discussing Health Concerns",
+        desc: "Students discuss their main health challenges (academic pressure, screen time, caffeine intake) in friendly breakout rooms.",
+        icon: "💬",
+        color: "from-teal-500 to-green-500",
+        tips: "Encourage honest peer-to-peer discussions on stress-relieving strategies."
+      },
+      {
+        title: "Padlet Sandbox Collaboration",
+        desc: "A hands-on group task. For example, mapping out caffeine and sugar levels of popular drinks in both countries.",
+        icon: "☕🥤",
+        color: "from-yellow-400 to-amber-500",
+        tips: "Collaborative mind maps are built live on our custom Padlet board."
+      },
+      {
+        title: "Presenting Youth Health Stats",
+        desc: "Students share basic health-related statistics or fun scientific discoveries regarding teenage health.",
+        icon: "📈",
+        color: "from-cyan-500 to-blue-500",
+        tips: "Great for building academic presentation skills using real-world numbers."
+      },
+      {
+        title: "Health Campaign Posters",
+        desc: "Peer sharing of student-designed campaign posters promoting balanced diets and solid mental health.",
+        icon: "🎨",
+        color: "from-purple-400 to-pink-500",
+        tips: "Posters can be posted directly on the Padlet for active comments and likes!"
+      }
+    ];
+
+    // App State
+    let state = {
+      selectedZone: TIMEZONES[0],
+      selectedSlot: 'Friday Session',
+      teacherName: '',
+      schoolName: '',
+      country: '',
+      email: '',
+      prefSatTime: '',
+      additionalMessage: '',
+      activeActivity: 0
+    };
+
+    // Helper: Local Time Calculator
+    function calculateLocalTime(kstStartHour, kstStartMin, kstEndHour, kstEndMin, offset) {
+      let startMinTotal = kstStartHour * 60 + kstStartMin + offset * 60;
+      let endMinTotal = kstEndHour * 60 + kstEndMin + offset * 60;
+
+      const formatTime = (totalMinutes) => {
+        let mins = totalMinutes % 60;
+        let hours = Math.floor(totalMinutes / 60);
+        let dayShift = '';
+
+        if (hours < 0) {
+          hours += 24;
+          dayShift = ' (Previous Day)';
+        } else if (hours >= 24) {
+          hours -= 24;
+          dayShift = ' (Next Day)';
+        }
+
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        const displayHours = hours % 12 === 0 ? 12 : hours % 12;
+        const displayMins = mins < 10 ? `0${mins}` : mins;
+
+        return `${displayHours}:${displayMins} ${ampm}${dayShift}`;
+      };
+
+      return {
+        start: formatTime(startMinTotal),
+        end: formatTime(endMinTotal)
+      };
+    }
+
+    // Dynamic Time Renderer
+    function renderTimes() {
+      const zone = state.selectedZone;
+      const fri = calculateLocalTime(13, 20, 14, 5, zone.offsetKST);
+      const sat = calculateLocalTime(9, 0, 12, 30, zone.offsetKST);
+
+      document.getElementById('fri-local-time').innerHTML = `${fri.start} <span class="text-xs text-slate-400 font-bold px-1">~</span> ${fri.end}`;
+      document.getElementById('sat-local-time').innerHTML = `${sat.start} <span class="text-xs text-slate-400 font-bold px-1">~</span> ${sat.end}`;
+      document.getElementById('sat-window-label').textContent = `Window: ${sat.start} ~ ${sat.end} (Local Time)`;
+    }
+
+    // Populate Timezone Dropdown
+    function initTimezones() {
+      const select = document.getElementById('timezone-select');
+      TIMEZONES.forEach((zone) => {
+        const option = document.createElement('option');
+        option.value = zone.name;
+        option.textContent = `${zone.flag} ${zone.name}`;
+        select.appendChild(option);
+      });
+
+      select.addEventListener('change', (e) => {
+        const selected = TIMEZONES.find(t => t.name === e.target.value);
+        if (selected) {
+          state.selectedZone = selected;
+          renderTimes();
+          // live-rebuild proposal text if visible
+          if (!document.getElementById('proposal-preview-area').classList.contains('hidden')) {
+            buildProposalText();
+          }
+        }
+      });
+    }
+
+    // Render Steps Buttons and Content Card
+    function renderActivities() {
+      const container = document.getElementById('activity-tabs');
+      container.innerHTML = '';
+
+      ACTIVITIES.forEach((act, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-3 rounded-xl text-center border transition-all ${
+          state.activeActivity === idx
+            ? 'bg-slate-900 border-slate-900 text-white shadow-md scale-105'
+            : 'bg-white border-slate-200 hover:border-slate-300 text-slate-600'
+        }`;
+        btn.innerHTML = `
+          <div class="text-lg mb-1">${act.icon}</div>
+          <div class="text-[10px] font-black tracking-wider">Step ${idx + 1}</div>
+        `;
+        btn.onclick = () => {
+          state.activeActivity = idx;
+          renderActivities();
+          renderActivityDetail();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderActivityDetail() {
+      const act = ACTIVITIES[state.activeActivity];
+      const idx = state.activeActivity;
+      const box = document.getElementById('activity-detail-box');
+      box.innerHTML = `
+        <div class="p-4 rounded-xl bg-gradient-to-tr ${act.color} text-white text-2xl shrink-0">
+          ${act.icon}
+        </div>
+        <div class="space-y-2 flex-1">
+          <span class="text-[10px] font-extrabold tracking-widest text-emerald-600 uppercase block">
+            Project Phase 0${idx + 1}
+          </span>
+          <h3 class="text-base font-bold text-slate-900">
+            ${act.title}
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            ${act.desc}
+          </p>
+
+          <div class="bg-amber-50 border border-amber-100 rounded-xl p-3.5 mt-3 text-xs text-amber-900 flex items-start gap-2.5">
+            <span class="text-sm">💡</span>
+            <div>
+              <strong class="font-bold block text-amber-950 mb-0.5">Teacher Tips:</strong>
+              ${act.tips}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Toggle Slots Friday / Saturday
+    function setSlot(slotType) {
+      state.selectedSlot = slotType;
+      const friBtn = document.getElementById('btn-slot-friday');
+      const satBtn = document.getElementById('btn-slot-saturday');
+      const satContainer = document.getElementById('sat-time-container');
+
+      if (slotType === 'Friday Session') {
+        friBtn.className = "p-2 rounded-xl border text-xs font-semibold transition-all text-center bg-emerald-500 border-emerald-600 text-white shadow-sm";
+        satBtn.className = "p-2 rounded-xl border text-xs font-semibold transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300";
+        satContainer.classList.add('hidden');
+      } else {
+        satBtn.className = "p-2 rounded-xl border text-xs font-semibold transition-all text-center bg-emerald-500 border-emerald-600 text-white shadow-sm";
+        friBtn.className = "p-2 rounded-xl border text-xs font-semibold transition-all text-center bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300";
+        satContainer.classList.remove('hidden');
+      }
+
+      // Live update if visible
+      if (!document.getElementById('proposal-preview-area').classList.contains('hidden')) {
+        buildProposalText();
+      }
+    }
+
+    // Build the proposal pitch text
+    function buildProposalText() {
+      const teacherName = document.getElementById('input-teacher-name').value.trim() || '[Your Name]';
+      const schoolName = document.getElementById('input-school-name').value.trim() || '[Your School Name]';
+      const country = document.getElementById('input-country').value.trim() || '[Your Country]';
+      const email = document.getElementById('input-email').value.trim() || '[Your Email]';
+      const prefSatTime = document.getElementById('input-sat-time').value.trim();
+      const additionalMessage = document.getElementById('input-message').value.trim() || 'We are excited to share health habits and work on the Padlet together!';
+
+      const zone = state.selectedZone;
+      const fri = calculateLocalTime(13, 20, 14, 5, zone.offsetKST);
+      const sat = calculateLocalTime(9, 0, 12, 30, zone.offsetKST);
+
+      let timeString = '';
+      if (state.selectedSlot === 'Friday Session') {
+        timeString = `Friday ${fri.start} - ${fri.end}`;
+      } else {
+        const preferredTimeText = prefSatTime ? `Specifically: ${prefSatTime}` : `Any preferred 1-hour slot`;
+        timeString = `Saturday (Within our local window of ${sat.start} - ${sat.end}. ${preferredTimeText})`;
+      }
+
+      const rawText = `Hello! I would love to connect our school for the SDG 3 Health Exchange Project! 🌏✨\n\nHere are our class details:\n- Teacher Name: ${teacherName}\n- School: ${schoolName}\n- Country: ${country}\n- Contact Email: ${email}\n- Preferred Slot: ${state.selectedSlot} (${timeString})\n\nMessage:\n${additionalMessage}`;
+      
+      document.getElementById('proposal-text-rendered').textContent = rawText;
+      return rawText;
+    }
+
+    // Trigger Proposal Box Generation
+    function generateProposal() {
+      buildProposalText();
+      const previewArea = document.getElementById('proposal-preview-area');
+      previewArea.classList.remove('hidden');
+      
+      // Auto scroll slightly to see preview
+      previewArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Robust Fallback Copy helper
+    function copyTextToClipboard(text, successCallback) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      // Safeguard inside hidden area
+      textArea.style.top = '0';
+      textArea.style.left = '0';
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      
+      try {
+        const successful = document.execCommand('copy');
+        if (successful && successCallback) {
+          successCallback();
+        }
+      } catch (err) {
+        console.error('Failed to copy', err);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // Notification toast triggering
+    function showToast(message, icon = "✅") {
+      const container = document.getElementById('toast-container');
+      document.getElementById('toast-message').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      container.classList.remove('hidden');
+
+      setTimeout(() => {
+        container.classList.add('hidden');
+      }, 2500);
+    }
+
+    // Copy Facebook Messenger pitch
+    function copyProposal() {
+      const textToCopy = buildProposalText();
+      copyTextToClipboard(textToCopy, () => {
+        showToast("Proposal text copied! Paste it in Facebook Messenger.");
+        const copyBtn = document.getElementById('btn-copy-proposal');
+        copyBtn.textContent = "✅ Copied! Ready to Paste";
+        setTimeout(() => {
+          copyBtn.textContent = "📋 Copy Message for Messenger";
+        }, 2000);
+      });
+    }
+
+    // Copy specific platform links
+    function handleResourceCopy(url) {
+      copyTextToClipboard(url, () => {
+        showToast("Resource link copied to clipboard!");
+      });
+    }
+
+    // Sync Live form state
+    function bindRealtimeInputs() {
+      const fields = ['input-teacher-name', 'input-school-name', 'input-country', 'input-email', 'input-sat-time', 'input-message'];
+      fields.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+          element.addEventListener('input', () => {
+            if (!document.getElementById('proposal-preview-area').classList.contains('hidden')) {
+              buildProposalText();
+            }
+          });
+        }
+      });
+    }
+
+    // Lifecycle Init
+    window.onload = function () {
+      initTimezones();
+      renderTimes();
+      renderActivities();
+      renderActivityDetail();
+      bindRealtimeInputs();
+    };
+  </script>
+</body>
+</html>
